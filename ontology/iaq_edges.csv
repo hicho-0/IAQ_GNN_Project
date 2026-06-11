@@ -1,0 +1,88 @@
+source,relation,target,evidence,r_laboratory,r_apartment,justification
+pm1,includedIn,pm2_5,domain+data,0.986,0.996,Mass of ≤1µm particles is contained in the ≤2.5µm fraction.
+pm2_5,includedIn,pm10,domain+data,0.997,0.999,Mass of ≤2.5µm particles is contained in the ≤10µm fraction.
+cnt10,includedIn,cnt5,domain+data,0.755,0.956,cnt10 (larger threshold) counts a subset of cnt5 (cumulative count channels).
+cnt5,includedIn,cnt2_5,domain+data,0.786,0.974,cnt5 (larger threshold) counts a subset of cnt2_5 (cumulative count channels).
+cnt2_5,includedIn,cnt1,domain+data,0.908,0.99,cnt2_5 (larger threshold) counts a subset of cnt1 (cumulative count channels).
+cnt1,includedIn,cnt0_5,domain+data,0.883,0.975,cnt1 (larger threshold) counts a subset of cnt0_5 (cumulative count channels).
+cnt0_5,includedIn,cnt0_3,domain+data,1.0,0.987,cnt0_5 (larger threshold) counts a subset of cnt0_3 (cumulative count channels).
+dewpt,derivedFrom,temperature,domain+data,0.627,0.331,Dew point is computed from temperature and relative humidity (psychrometric).
+humidity_abs,derivedFrom,temperature,domain,0.614,0.298,Absolute humidity is computed from temperature and relative humidity.
+dewpt,derivedFrom,humidity,domain+data,0.924,0.625,Dew point is computed from temperature and relative humidity (psychrometric).
+humidity_abs,derivedFrom,humidity,domain+data,0.931,0.654,Absolute humidity is computed from temperature and relative humidity.
+dCO2dt,derivedFrom,co2,domain,0.041,0.105,Time derivative of CO2.
+dHdt,derivedFrom,humidity_abs,domain,0.008,0.023,Time derivative of absolute humidity.
+TypPS,derivedFrom,cnt0_3,domain,-0.713,-0.175,Typical particle size is computed from the size-resolved count channels.
+TypPS,derivedFrom,cnt0_5,domain,-0.709,-0.155,Typical particle size is computed from the size-resolved count channels.
+TypPS,derivedFrom,cnt1,domain,-0.399,-0.115,Typical particle size is computed from the size-resolved count channels.
+TypPS,derivedFrom,cnt2_5,domain,-0.287,-0.089,Typical particle size is computed from the size-resolved count channels.
+TypPS,derivedFrom,cnt5,domain,-0.312,-0.111,Typical particle size is computed from the size-resolved count channels.
+TypPS,derivedFrom,cnt10,domain,-0.208,-0.107,Typical particle size is computed from the size-resolved count channels.
+health,derivedFrom,co2,domain,0.158,-0.609,airQ health index combines pollutant readings.
+health,derivedFrom,co,domain,-0.189,-0.15,airQ health index combines pollutant readings.
+health,derivedFrom,tvoc,domain+data,-0.671,-0.617,airQ health index combines pollutant readings.
+health,derivedFrom,no2,domain,-0.323,-0.04,airQ health index combines pollutant readings.
+health,derivedFrom,so2,domain,-0.116,-0.183,airQ health index combines pollutant readings.
+health,derivedFrom,o3,domain,-0.384,0.348,airQ health index combines pollutant readings.
+health,derivedFrom,pm2_5,domain,-0.704,-0.283,airQ health index combines pollutant readings.
+health,derivedFrom,pm10,domain,-0.699,-0.284,airQ health index combines pollutant readings.
+performance,derivedFrom,co2,domain+data,-0.69,-0.639,airQ performance index dominated by CO2 and thermal comfort.
+performance,derivedFrom,temperature,domain,-0.274,-0.325,airQ performance index dominated by CO2 and thermal comfort.
+performance,derivedFrom,humidity,domain,0.236,-0.011,airQ performance index dominated by CO2 and thermal comfort.
+performance,derivedFrom,tvoc,domain,-0.255,-0.64,airQ performance index dominated by CO2 and thermal comfort.
+humidity,influences,pm1,domain,0.374,0.163,Documented anomaly (2023-07-09): humidity spike biased fine-dust readings (hygroscopic growth).
+pressure,influences,pm1,domain,0.097,-0.095,Atmospheric pressure / thermal inversion traps particulates near the surface (v2).
+humidity,influences,pm2_5,domain,0.367,0.164,Documented anomaly (2023-07-09): humidity spike biased fine-dust readings (hygroscopic growth).
+pressure,influences,pm2_5,domain,0.083,-0.103,Atmospheric pressure / thermal inversion traps particulates near the surface (v2).
+humidity,influences,pm10,domain,0.357,0.169,Documented anomaly (2023-07-09): humidity spike biased fine-dust readings (hygroscopic growth).
+pressure,influences,pm10,domain,0.089,-0.106,Atmospheric pressure / thermal inversion traps particulates near the surface (v2).
+temperature,influences,humidity,domain,0.289,-0.522,"At constant moisture, relative humidity varies inversely with temperature."
+temperature,influences,co2,domain,0.094,-0.098,Temperature affects indoor CO2 accumulation / ventilation behaviour.
+temperature,influences,tvoc,domain,0.608,0.044,Higher temperature increases VOC evaporation/off-gassing.
+temperature_o2,influences,oxygen,domain,0.037,-0.732,Electrochemical O2 reading is temperature-dependent; cell temperature recorded for compensation.
+co,correlatesWith,co2,domain,-0.32,0.019,"Co-emitted by combustion and human activity. [data: r_lab=-0.32, r_apt=0.02]"
+co2,correlatesWith,tvoc,domain,-0.186,0.425,"Co-emitted by occupants (bio-effluents); also in Xia (2024). [data: r_lab=-0.19, r_apt=0.43]"
+so2,correlatesWith,co,domain,0.09,0.378,"Combustion co-emission; observed in Xia (2024). [data: r_lab=0.09, r_apt=0.38]"
+TypPS,correlatesWith,pm2_5,domain,-0.519,-0.194,"Typical particle size tracks the fine-particle mass (v2). [data: r_lab=-0.52, r_apt=-0.19]"
+no2,inverselyCorrelatesWith,o3,domain,0.46,0.302,"NO2/O3 photochemical titration cycle. [data: r_lab=0.46, r_apt=0.30]"
+oxygen,inverselyCorrelatesWith,co2,domain,-0.273,-0.347,"Respiration/combustion consume O2 and release CO2. [data: r_lab=-0.27, r_apt=-0.35]"
+pm1,correlatesWith,pm10,data,0.978,0.994,"Empirical: r=0.98 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."
+pm1,correlatesWith,cnt0_3,data,0.977,0.99,"Empirical: r=0.98 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."
+pm1,correlatesWith,cnt0_5,data,0.979,0.989,"Empirical: r=0.98 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."
+pm1,correlatesWith,cnt1,data,0.919,0.953,"Empirical: r=0.92 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."
+pm1,correlatesWith,cnt2_5,data,0.75,0.928,"Empirical: r=0.75 (lab), r=0.93 (apt); |r|≥0.3 both, consistent sign."
+pm1,correlatesWith,cnt5,data,0.548,0.918,"Empirical: r=0.55 (lab), r=0.92 (apt); |r|≥0.3 both, consistent sign."
+pm1,correlatesWith,cnt10,data,0.341,0.873,"Empirical: r=0.34 (lab), r=0.87 (apt); |r|≥0.3 both, consistent sign."
+pm2_5,correlatesWith,cnt0_3,data,0.955,0.983,"Empirical: r=0.95 (lab), r=0.98 (apt); |r|≥0.3 both, consistent sign."
+pm2_5,correlatesWith,cnt0_5,data,0.957,0.989,"Empirical: r=0.96 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."
+pm2_5,correlatesWith,cnt1,data,0.969,0.97,"Empirical: r=0.97 (lab), r=0.97 (apt); |r|≥0.3 both, consistent sign."
+pm2_5,correlatesWith,cnt2_5,data,0.829,0.951,"Empirical: r=0.83 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."
+pm2_5,correlatesWith,cnt5,data,0.586,0.938,"Empirical: r=0.59 (lab), r=0.94 (apt); |r|≥0.3 both, consistent sign."
+pm2_5,correlatesWith,cnt10,data,0.367,0.884,"Empirical: r=0.37 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."
+pm10,correlatesWith,cnt0_3,data,0.949,0.981,"Empirical: r=0.95 (lab), r=0.98 (apt); |r|≥0.3 both, consistent sign."
+pm10,correlatesWith,cnt0_5,data,0.952,0.986,"Empirical: r=0.95 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."
+pm10,correlatesWith,cnt1,data,0.976,0.968,"Empirical: r=0.98 (lab), r=0.97 (apt); |r|≥0.3 both, consistent sign."
+pm10,correlatesWith,cnt2_5,data,0.862,0.951,"Empirical: r=0.86 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."
+pm10,correlatesWith,cnt5,data,0.64,0.943,"Empirical: r=0.64 (lab), r=0.94 (apt); |r|≥0.3 both, consistent sign."
+pm10,correlatesWith,cnt10,data,0.417,0.893,"Empirical: r=0.42 (lab), r=0.89 (apt); |r|≥0.3 both, consistent sign."
+cnt0_3,correlatesWith,cnt1,data,0.88,0.939,"Empirical: r=0.88 (lab), r=0.94 (apt); |r|≥0.3 both, consistent sign."
+cnt0_3,correlatesWith,cnt2_5,data,0.718,0.916,"Empirical: r=0.72 (lab), r=0.92 (apt); |r|≥0.3 both, consistent sign."
+cnt0_3,correlatesWith,cnt5,data,0.545,0.909,"Empirical: r=0.55 (lab), r=0.91 (apt); |r|≥0.3 both, consistent sign."
+cnt0_3,correlatesWith,cnt10,data,0.343,0.87,"Empirical: r=0.34 (lab), r=0.87 (apt); |r|≥0.3 both, consistent sign."
+cnt0_5,correlatesWith,cnt2_5,data,0.722,0.956,"Empirical: r=0.72 (lab), r=0.96 (apt); |r|≥0.3 both, consistent sign."
+cnt0_5,correlatesWith,cnt5,data,0.548,0.934,"Empirical: r=0.55 (lab), r=0.93 (apt); |r|≥0.3 both, consistent sign."
+cnt0_5,correlatesWith,cnt10,data,0.344,0.88,"Empirical: r=0.34 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."
+cnt1,correlatesWith,cnt5,data,0.632,0.953,"Empirical: r=0.63 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."
+cnt1,correlatesWith,cnt10,data,0.403,0.873,"Empirical: r=0.40 (lab), r=0.87 (apt); |r|≥0.3 both, consistent sign."
+cnt2_5,correlatesWith,cnt10,data,0.543,0.899,"Empirical: r=0.54 (lab), r=0.90 (apt); |r|≥0.3 both, consistent sign."
+so2,correlatesWith,temperature,data,0.33,0.883,"Empirical: r=0.33 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."
+so2,correlatesWith,temperature_o2,data,0.329,0.879,"Empirical: r=0.33 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."
+no2,correlatesWith,humidity,data,0.602,0.672,"Empirical: r=0.60 (lab), r=0.67 (apt); |r|≥0.3 both, consistent sign."
+no2,correlatesWith,humidity_abs,data,0.454,0.316,"Empirical: r=0.45 (lab), r=0.32 (apt); |r|≥0.3 both, consistent sign."
+temperature,correlatesWith,temperature_o2,data,0.999,0.999,"Empirical: r=1.00 (lab), r=1.00 (apt); |r|≥0.3 both, consistent sign."
+temperature_o2,correlatesWith,dewpt,data,0.635,0.327,"Empirical: r=0.64 (lab), r=0.33 (apt); |r|≥0.3 both, consistent sign."
+humidity_abs,correlatesWith,dewpt,data,0.993,0.996,"Empirical: r=0.99 (lab), r=1.00 (apt); |r|≥0.3 both, consistent sign."
+humidity_abs,inverselyCorrelatesWith,health,data,-0.47,-0.311,"Empirical: r=-0.47 (lab), r=-0.31 (apt); |r|≥0.3 both, consistent sign."
+dewpt,inverselyCorrelatesWith,health,data,-0.463,-0.322,"Empirical: r=-0.46 (lab), r=-0.32 (apt); |r|≥0.3 both, consistent sign."
+sound,correlatesWith,sound_max,data,0.654,0.691,"Empirical: r=0.65 (lab), r=0.69 (apt); |r|≥0.3 both, consistent sign."
+dCO2dt,correlatesWith,dHdt,data,0.497,0.403,"Empirical: r=0.50 (lab), r=0.40 (apt); |r|≥0.3 both, consistent sign."

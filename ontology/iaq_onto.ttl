@@ -1,0 +1,1387 @@
+@prefix dcterms: <http://purl.org/dc/terms/> .
+@prefix eeap: <http://dd.eionet.europa.eu/vocabulary/aq/pollutant/> .
+@prefix iaq: <http://www.semanticweb.org/hichem/iaq-onto#> .
+@prefix obo: <http://purl.obolibrary.org/obo/> .
+@prefix owl: <http://www.w3.org/2002/07/owl#> .
+@prefix qudt: <http://qudt.org/schema/qudt/> .
+@prefix rdfs: <http://www.w3.org/2000/01/rdf-schema#> .
+@prefix skos: <http://www.w3.org/2004/02/skos/core#> .
+@prefix sosa: <http://www.w3.org/ns/sosa/> .
+@prefix unit: <http://qudt.org/vocab/unit/> .
+@prefix xsd: <http://www.w3.org/2001/XMLSchema#> .
+
+<http://www.semanticweb.org/hichem/iaq-onto> a owl:Ontology ;
+    dcterms:title "IAQ-Onto v2 — property-centric indoor air quality ontology"@en ;
+    owl:versionInfo "2.0" .
+
+iaq:AQICategory a owl:Class ;
+    rdfs:label "AQI category"@en ;
+    rdfs:subClassOf iaq:AirQualityConcept .
+
+iaq:columnName a owl:AnnotationProperty ;
+    rdfs:label "columnName"@en .
+
+iaq:contributesToAQI a owl:ObjectProperty ;
+    rdfs:label "contributes to AQI"@en ;
+    rdfs:comment "Pollutant is an input to the AQI computation."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:AirQualityState .
+
+iaq:evidenceSource a owl:AnnotationProperty ;
+    rdfs:label "evidenceSource"@en .
+
+iaq:hasHazardRole a owl:ObjectProperty ;
+    rdfs:label "has hazard role"@en ;
+    rdfs:comment "Pollutant acts as a hazard signal."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:HazardSignal .
+
+iaq:hasThreshold a owl:ObjectProperty ;
+    rdfs:label "has threshold"@en ;
+    rdfs:comment "Links a property to a regulatory threshold individual."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:Threshold .
+
+iaq:indicates a owl:ObjectProperty ;
+    rdfs:label "indicates"@en ;
+    rdfs:comment "Property is an indicator of an air-quality concept."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:AirQualityConcept .
+
+iaq:justification a owl:AnnotationProperty ;
+    rdfs:label "justification"@en .
+
+iaq:layer a owl:AnnotationProperty ;
+    rdfs:label "layer"@en .
+
+iaq:measuretime a iaq:MeasurementMetadata,
+        owl:NamedIndividual ;
+    rdfs:label "Measurement-cycle duration"@en ;
+    dcterms:description "Duration of the previous measurement cycle."@en ;
+    qudt:hasUnit unit:MilliSEC ;
+    iaq:columnName "measuretime" ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "ms" .
+
+iaq:pearsonApartment a owl:AnnotationProperty ;
+    rdfs:label "pearsonApartment"@en .
+
+iaq:pearsonLaboratory a owl:AnnotationProperty ;
+    rdfs:label "pearsonLaboratory"@en .
+
+iaq:thresholdSource a owl:AnnotationProperty ;
+    rdfs:label "thresholdSource"@en .
+
+iaq:thresholdUnit a owl:AnnotationProperty ;
+    rdfs:label "thresholdUnit"@en .
+
+iaq:thresholdValue a owl:AnnotationProperty ;
+    rdfs:label "thresholdValue"@en .
+
+iaq:timestamp a iaq:MeasurementMetadata,
+        owl:NamedIndividual ;
+    rdfs:label "Timestamp"@en ;
+    dcterms:description "Timestamp of the measurement."@en ;
+    iaq:columnName "timestamp" ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "datetime" .
+
+iaq:unitLabel a owl:AnnotationProperty ;
+    rdfs:label "unitLabel"@en .
+
+iaq:Chem_Load a iaq:ChemicalLoad,
+        owl:NamedIndividual .
+
+iaq:ChemicalLoad a owl:Class ;
+    rdfs:label "Indoor chemical load"@en ;
+    rdfs:subClassOf iaq:AirQualityConcept .
+
+iaq:HazardSignal a owl:Class ;
+    rdfs:label "Hazard signal"@en ;
+    rdfs:subClassOf iaq:AirQualityConcept .
+
+iaq:ParticleSize a owl:Class ;
+    rdfs:label "ParticleSize"@en ;
+    rdfs:subClassOf iaq:ParticulateMatterProperty .
+
+iaq:Vent_Quality a iaq:VentilationQuality,
+        owl:NamedIndividual .
+
+iaq:VentilationQuality a owl:Class ;
+    rdfs:label "Ventilation quality"@en ;
+    rdfs:subClassOf iaq:AirQualityConcept .
+
+iaq:sound a iaq:AcousticProperty,
+        owl:NamedIndividual ;
+    rdfs:label "Noise level"@en ;
+    dcterms:description "Noise level."@en ;
+    iaq:columnName "sound" ;
+    iaq:correlatesWith iaq:sound_max ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "dB(A)" .
+
+iaq:thr_co a iaq:Threshold ;
+    iaq:thresholdSource "8h guideline" ;
+    iaq:thresholdUnit "ppm" ;
+    iaq:thresholdValue 9 .
+
+iaq:thr_co2 a iaq:Threshold ;
+    iaq:thresholdSource "good ventilation <800 ppm (Xia 2024)" ;
+    iaq:thresholdUnit "ppm" ;
+    iaq:thresholdValue 800 .
+
+iaq:thr_o3 a iaq:Threshold ;
+    iaq:thresholdSource "WHO 8h" ;
+    iaq:thresholdUnit "µg/m³" ;
+    iaq:thresholdValue 100 .
+
+iaq:thr_pm1 a iaq:Threshold ;
+    iaq:thresholdSource "PM2.5-equivalent (no standard)" ;
+    iaq:thresholdUnit "µg/m³" ;
+    iaq:thresholdValue 25 .
+
+iaq:thr_pm10 a iaq:Threshold ;
+    iaq:thresholdSource "WHO 24h" ;
+    iaq:thresholdUnit "µg/m³" ;
+    iaq:thresholdValue 50 .
+
+iaq:thr_pm2_5 a iaq:Threshold ;
+    iaq:thresholdSource "WHO 24h interim" ;
+    iaq:thresholdUnit "µg/m³" ;
+    iaq:thresholdValue 25 .
+
+iaq:thr_tvoc a iaq:Threshold ;
+    iaq:thresholdSource "common IAQ moderate threshold" ;
+    iaq:thresholdUnit "ppb" ;
+    iaq:thresholdValue 300 .
+
+iaq:AcousticProperty a owl:Class ;
+    rdfs:label "AcousticProperty"@en ;
+    rdfs:subClassOf iaq:Property .
+
+iaq:AirQualityState a owl:Class ;
+    rdfs:label "Air quality state"@en ;
+    rdfs:subClassOf iaq:AirQualityConcept .
+
+iaq:DerivedIndex a owl:Class ;
+    rdfs:label "DerivedIndex"@en ;
+    rdfs:subClassOf iaq:Property .
+
+iaq:MeasurementMetadata a owl:Class ;
+    rdfs:label "MeasurementMetadata"@en ;
+    rdfs:subClassOf iaq:Property .
+
+iaq:RateOfChange a owl:Class ;
+    rdfs:label "RateOfChange"@en ;
+    rdfs:subClassOf iaq:Property .
+
+iaq:dCO2dt a iaq:RateOfChange,
+        owl:NamedIndividual ;
+    rdfs:label "CO2 rate of change"@en ;
+    dcterms:description "Rate of change of the CO2 concentration."@en ;
+    iaq:columnName "dCO2dt" ;
+    iaq:correlatesWith iaq:dHdt ;
+    iaq:derivedFrom iaq:co2 ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "ppm/s" .
+
+iaq:sound_max a iaq:AcousticProperty,
+        owl:NamedIndividual ;
+    rdfs:label "Maximum noise level"@en ;
+    dcterms:description "Maximum noise level over the measurement cycle."@en ;
+    iaq:columnName "sound_max" ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "dB(A)" .
+
+iaq:ParticleMassConcentration a owl:Class ;
+    rdfs:label "ParticleMassConcentration"@en ;
+    rdfs:subClassOf iaq:ParticulateMatterProperty .
+
+iaq:ParticulateMatterProperty a owl:Class ;
+    rdfs:label "ParticulateMatterProperty"@en ;
+    rdfs:subClassOf iaq:Property .
+
+iaq:dHdt a iaq:RateOfChange,
+        owl:NamedIndividual ;
+    rdfs:label "Absolute-humidity rate of change"@en ;
+    dcterms:description "Rate of change of the absolute humidity."@en ;
+    iaq:columnName "dHdt" ;
+    iaq:derivedFrom iaq:humidity_abs ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "g/m³/s" .
+
+iaq:oxygen a iaq:GasConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "Oxygen concentration"@en ;
+    dcterms:description "Concentration of oxygen in volume percent."@en ;
+    qudt:hasUnit unit:PERCENT ;
+    iaq:columnName "oxygen" ;
+    iaq:inverselyCorrelatesWith iaq:co2 ;
+    iaq:layer "L2_Environmental" ;
+    iaq:unitLabel "vol %" ;
+    skos:exactMatch obo:CHEBI_15379 .
+
+iaq:pressure a iaq:ClimateProperty,
+        owl:NamedIndividual ;
+    rdfs:label "Atmospheric pressure"@en ;
+    dcterms:description "Atmospheric pressure."@en ;
+    qudt:hasUnit unit:HectoPA ;
+    iaq:columnName "pressure" ;
+    iaq:influences iaq:pm1,
+        iaq:pm10,
+        iaq:pm2_5 ;
+    iaq:layer "L2_Environmental" ;
+    iaq:unitLabel "hPa" .
+
+iaq:inverselyCorrelatesWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "inversely correlates with"@en ;
+    rdfs:comment "Negative association."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:Property .
+
+iaq:o3 a iaq:GasConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "Ozone (O3)"@en ;
+    dcterms:description "Concentration of ozone."@en ;
+    qudt:hasUnit unit:MicroGM-PER-M3 ;
+    iaq:columnName "o3" ;
+    iaq:contributesToAQI iaq:AQ_State ;
+    iaq:hasHazardRole iaq:AQ_State ;
+    iaq:hasThreshold iaq:thr_o3 ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "µg/m³" ;
+    skos:exactMatch eeap:7,
+        obo:CHEBI_25812 .
+
+iaq:performance a iaq:DerivedIndex,
+        owl:NamedIndividual ;
+    rdfs:label "Performance index"@en ;
+    dcterms:description "Device-computed performance (productivity) index."@en ;
+    iaq:columnName "performance" ;
+    iaq:derivedFrom iaq:co2,
+        iaq:humidity,
+        iaq:temperature,
+        iaq:tvoc ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "index 0–1000" .
+
+iaq:co a iaq:GasConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "Carbon monoxide (CO)"@en ;
+    dcterms:description "Concentration of carbon monoxide."@en ;
+    qudt:hasUnit unit:PPM ;
+    iaq:columnName "co" ;
+    iaq:contributesToAQI iaq:AQ_State ;
+    iaq:correlatesWith iaq:co2 ;
+    iaq:hasHazardRole iaq:AQ_State ;
+    iaq:hasThreshold iaq:thr_co ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "ppm" ;
+    skos:exactMatch eeap:10,
+        obo:CHEBI_17245 .
+
+iaq:no2 a iaq:GasConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "Nitrogen dioxide (NO2)"@en ;
+    dcterms:description "Concentration of nitrogen dioxide."@en ;
+    qudt:hasUnit unit:MicroGM-PER-M3 ;
+    iaq:columnName "no2" ;
+    iaq:contributesToAQI iaq:AQ_State ;
+    iaq:correlatesWith iaq:humidity,
+        iaq:humidity_abs ;
+    iaq:hasHazardRole iaq:AQ_State ;
+    iaq:inverselyCorrelatesWith iaq:o3 ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "µg/m³" ;
+    skos:exactMatch eeap:8,
+        obo:CHEBI_33101 .
+
+iaq:so2 a iaq:GasConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "Sulphur dioxide (SO2)"@en ;
+    dcterms:description "Concentration of sulphur dioxide."@en ;
+    qudt:hasUnit unit:MicroGM-PER-M3 ;
+    iaq:columnName "so2" ;
+    iaq:contributesToAQI iaq:AQ_State ;
+    iaq:correlatesWith iaq:co,
+        iaq:temperature,
+        iaq:temperature_o2 ;
+    iaq:hasHazardRole iaq:AQ_State ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "µg/m³" ;
+    skos:exactMatch eeap:1,
+        obo:CHEBI_18422 .
+
+iaq:ClimateProperty a owl:Class ;
+    rdfs:label "ClimateProperty"@en ;
+    rdfs:subClassOf iaq:Property .
+
+iaq:ParticleCount a owl:Class ;
+    rdfs:label "ParticleCount"@en ;
+    rdfs:subClassOf iaq:ParticulateMatterProperty .
+
+iaq:temperature_o2 a iaq:ClimateProperty,
+        owl:NamedIndividual ;
+    rdfs:label "O2-cell temperature"@en ;
+    dcterms:description "Temperature recorded at the electrochemical O2 cell (used for compensation)."@en ;
+    qudt:hasUnit unit:DEG_C ;
+    iaq:columnName "temperature_o2" ;
+    iaq:correlatesWith iaq:dewpt ;
+    iaq:influences iaq:oxygen ;
+    iaq:layer "L2_Environmental" ;
+    iaq:unitLabel "°C" .
+
+iaq:AirQualityConcept a owl:Class ;
+    rdfs:label "Air-quality concept"@en ;
+    rdfs:comment "Abstract concept used by the detection layer, not a measured node."@en .
+
+iaq:GasConcentration a owl:Class ;
+    rdfs:label "GasConcentration"@en ;
+    rdfs:subClassOf iaq:Property .
+
+iaq:TypPS a iaq:ParticleSize,
+        owl:NamedIndividual ;
+    rdfs:label "Typical particle size"@en ;
+    dcterms:description "Average particle size measured by the optical particle counter."@en ;
+    qudt:hasUnit unit:MicroM ;
+    iaq:columnName "TypPS" ;
+    iaq:correlatesWith iaq:pm2_5 ;
+    iaq:derivedFrom iaq:cnt0_3,
+        iaq:cnt0_5,
+        iaq:cnt1,
+        iaq:cnt10,
+        iaq:cnt2_5,
+        iaq:cnt5 ;
+    iaq:layer "L3_ParticleCounts" ;
+    iaq:unitLabel "µm" .
+
+iaq:dewpt a iaq:ClimateProperty,
+        owl:NamedIndividual ;
+    rdfs:label "Dew point"@en ;
+    dcterms:description "Dew point temperature."@en ;
+    qudt:hasUnit unit:DEG_C ;
+    iaq:columnName "dewpt" ;
+    iaq:derivedFrom iaq:humidity,
+        iaq:temperature ;
+    iaq:inverselyCorrelatesWith iaq:health ;
+    iaq:layer "L2_Environmental" ;
+    iaq:unitLabel "°C" .
+
+iaq:includedIn a owl:ObjectProperty,
+        owl:TransitiveProperty ;
+    rdfs:label "included in"@en ;
+    rdfs:comment "Physical subset of the target quantity."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:Property .
+
+iaq:Threshold a owl:Class ;
+    rdfs:label "Threshold"@en ;
+    rdfs:subClassOf iaq:AirQualityConcept .
+
+iaq:humidity_abs a iaq:ClimateProperty,
+        owl:NamedIndividual ;
+    rdfs:label "Absolute humidity"@en ;
+    dcterms:description "Absolute humidity."@en ;
+    qudt:hasUnit unit:GM-PER-M3 ;
+    iaq:columnName "humidity_abs" ;
+    iaq:correlatesWith iaq:dewpt ;
+    iaq:derivedFrom iaq:humidity,
+        iaq:temperature ;
+    iaq:inverselyCorrelatesWith iaq:health ;
+    iaq:layer "L2_Environmental" ;
+    iaq:unitLabel "g/m³" .
+
+iaq:tvoc a iaq:GasConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "Total volatile organic compounds"@en ;
+    dcterms:description "Total volatile organic compounds concentration."@en ;
+    qudt:hasUnit unit:PPB ;
+    iaq:columnName "tvoc" ;
+    iaq:hasThreshold iaq:thr_tvoc ;
+    iaq:indicates iaq:Chem_Load ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "ppb" .
+
+iaq:AQ_State a iaq:AirQualityState,
+        owl:NamedIndividual .
+
+iaq:influences a owl:ObjectProperty ;
+    rdfs:label "influences"@en ;
+    rdfs:comment "Physical influence of one property on another's value/measurement."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:Property .
+
+iaq:health a iaq:DerivedIndex,
+        owl:NamedIndividual ;
+    rdfs:label "Health index"@en ;
+    dcterms:description "Device-computed health index (0–1000; -200 = gas alarm, -800 = fire alarm)."@en ;
+    iaq:columnName "health" ;
+    iaq:derivedFrom iaq:co,
+        iaq:co2,
+        iaq:no2,
+        iaq:o3,
+        iaq:pm10,
+        iaq:pm2_5,
+        iaq:so2,
+        iaq:tvoc ;
+    iaq:layer "L4_SystemDerived" ;
+    iaq:unitLabel "index 0–1000" .
+
+iaq:pm1 a iaq:ParticleMassConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "PM1 mass concentration"@en ;
+    dcterms:description "Concentration of particulate matter ≤ 1.0 µm in diameter."@en ;
+    qudt:hasUnit unit:MicroGM-PER-M3 ;
+    iaq:columnName "pm1" ;
+    iaq:correlatesWith iaq:cnt0_3,
+        iaq:cnt0_5,
+        iaq:cnt1,
+        iaq:cnt10,
+        iaq:cnt2_5,
+        iaq:cnt5,
+        iaq:pm10 ;
+    iaq:hasThreshold iaq:thr_pm1 ;
+    iaq:includedIn iaq:pm2_5 ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "µg/m³" .
+
+iaq:temperature a iaq:ClimateProperty,
+        owl:NamedIndividual ;
+    rdfs:label "Air temperature"@en ;
+    dcterms:description "Air temperature."@en ;
+    qudt:hasUnit unit:DEG_C ;
+    iaq:columnName "temperature" ;
+    iaq:correlatesWith iaq:temperature_o2 ;
+    iaq:influences iaq:co2,
+        iaq:humidity,
+        iaq:tvoc ;
+    iaq:layer "L2_Environmental" ;
+    iaq:unitLabel "°C" .
+
+iaq:co2 a iaq:GasConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "Carbon dioxide (CO2)"@en ;
+    dcterms:description "Concentration of carbon dioxide."@en ;
+    qudt:hasUnit unit:PPM ;
+    iaq:columnName "co2" ;
+    iaq:correlatesWith iaq:tvoc ;
+    iaq:hasThreshold iaq:thr_co2 ;
+    iaq:indicates iaq:Vent_Quality ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "ppm" ;
+    skos:exactMatch obo:CHEBI_16526 .
+
+iaq:humidity a iaq:ClimateProperty,
+        owl:NamedIndividual ;
+    rdfs:label "Relative humidity"@en ;
+    dcterms:description "Relative humidity."@en ;
+    qudt:hasUnit unit:PERCENT ;
+    iaq:columnName "humidity" ;
+    iaq:influences iaq:pm1,
+        iaq:pm10,
+        iaq:pm2_5 ;
+    iaq:layer "L2_Environmental" ;
+    iaq:unitLabel "%" .
+
+iaq:cnt0_3 a iaq:ParticleCount,
+        owl:NamedIndividual ;
+    rdfs:label "Particle count > 0.3 µm"@en ;
+    dcterms:description "Count of particles larger than 0.3 µm."@en ;
+    iaq:columnName "cnt0_3" ;
+    iaq:correlatesWith iaq:cnt1,
+        iaq:cnt10,
+        iaq:cnt2_5,
+        iaq:cnt5 ;
+    iaq:layer "L3_ParticleCounts" ;
+    iaq:unitLabel "count" .
+
+iaq:cnt0_5 a iaq:ParticleCount,
+        owl:NamedIndividual ;
+    rdfs:label "Particle count > 0.5 µm"@en ;
+    dcterms:description "Count of particles larger than 0.5 µm."@en ;
+    iaq:columnName "cnt0_5" ;
+    iaq:correlatesWith iaq:cnt10,
+        iaq:cnt2_5,
+        iaq:cnt5 ;
+    iaq:includedIn iaq:cnt0_3 ;
+    iaq:layer "L3_ParticleCounts" ;
+    iaq:unitLabel "count" .
+
+iaq:cnt1 a iaq:ParticleCount,
+        owl:NamedIndividual ;
+    rdfs:label "Particle count > 1 µm"@en ;
+    dcterms:description "Count of particles larger than 1 µm."@en ;
+    iaq:columnName "cnt1" ;
+    iaq:correlatesWith iaq:cnt10,
+        iaq:cnt5 ;
+    iaq:includedIn iaq:cnt0_5 ;
+    iaq:layer "L3_ParticleCounts" ;
+    iaq:unitLabel "count" .
+
+iaq:cnt2_5 a iaq:ParticleCount,
+        owl:NamedIndividual ;
+    rdfs:label "Particle count > 2.5 µm"@en ;
+    dcterms:description "Count of particles larger than 2.5 µm."@en ;
+    iaq:columnName "cnt2_5" ;
+    iaq:correlatesWith iaq:cnt10 ;
+    iaq:includedIn iaq:cnt1 ;
+    iaq:layer "L3_ParticleCounts" ;
+    iaq:unitLabel "count" .
+
+iaq:pm10 a iaq:ParticleMassConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "PM10 mass concentration"@en ;
+    dcterms:description "Concentration of particulate matter ≤ 10 µm in diameter."@en ;
+    qudt:hasUnit unit:MicroGM-PER-M3 ;
+    iaq:columnName "pm10" ;
+    iaq:contributesToAQI iaq:AQ_State ;
+    iaq:correlatesWith iaq:cnt0_3,
+        iaq:cnt0_5,
+        iaq:cnt1,
+        iaq:cnt10,
+        iaq:cnt2_5,
+        iaq:cnt5 ;
+    iaq:hasThreshold iaq:thr_pm10 ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "µg/m³" ;
+    skos:exactMatch eeap:5 .
+
+iaq:cnt10 a iaq:ParticleCount,
+        owl:NamedIndividual ;
+    rdfs:label "Particle count > 10 µm"@en ;
+    dcterms:description "Count of particles larger than 10 µm."@en ;
+    iaq:columnName "cnt10" ;
+    iaq:includedIn iaq:cnt5 ;
+    iaq:layer "L3_ParticleCounts" ;
+    iaq:unitLabel "count" .
+
+iaq:cnt5 a iaq:ParticleCount,
+        owl:NamedIndividual ;
+    rdfs:label "Particle count > 5 µm"@en ;
+    dcterms:description "Count of particles larger than 5 µm."@en ;
+    iaq:columnName "cnt5" ;
+    iaq:includedIn iaq:cnt2_5 ;
+    iaq:layer "L3_ParticleCounts" ;
+    iaq:unitLabel "count" .
+
+iaq:pm2_5 a iaq:ParticleMassConcentration,
+        owl:NamedIndividual ;
+    rdfs:label "PM2.5 mass concentration"@en ;
+    dcterms:description "Concentration of particulate matter ≤ 2.5 µm in diameter."@en ;
+    qudt:hasUnit unit:MicroGM-PER-M3 ;
+    iaq:columnName "pm2_5" ;
+    iaq:contributesToAQI iaq:AQ_State ;
+    iaq:correlatesWith iaq:cnt0_3,
+        iaq:cnt0_5,
+        iaq:cnt1,
+        iaq:cnt10,
+        iaq:cnt2_5,
+        iaq:cnt5 ;
+    iaq:hasThreshold iaq:thr_pm2_5 ;
+    iaq:includedIn iaq:pm10 ;
+    iaq:layer "L1_CorePollutants" ;
+    iaq:unitLabel "µg/m³" ;
+    skos:exactMatch eeap:6001 .
+
+iaq:Property a owl:Class ;
+    rdfs:label "Measured property"@en ;
+    rdfs:comment "Any property measured/computed by the airQ device. Central class."@en ;
+    rdfs:subClassOf sosa:ObservableProperty .
+
+iaq:derivedFrom a owl:ObjectProperty ;
+    rdfs:label "derived from"@en ;
+    rdfs:comment "The property is computed from the target."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:Property .
+
+iaq:correlatesWith a owl:ObjectProperty,
+        owl:SymmetricProperty ;
+    rdfs:label "correlates with"@en ;
+    rdfs:comment "Positive association between two properties."@en ;
+    rdfs:domain iaq:Property ;
+    rdfs:range iaq:Property .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.65 (lab), r=0.69 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.691"^^xsd:float ;
+    iaq:pearsonLaboratory "0.654"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:sound ;
+    owl:annotatedTarget iaq:sound_max .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Respiration/combustion consume O2 and release CO2. [data: r_lab=-0.27, r_apt=-0.35]"@en ;
+    iaq:pearsonApartment "-0.347"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.273"^^xsd:float ;
+    owl:annotatedProperty iaq:inverselyCorrelatesWith ;
+    owl:annotatedSource iaq:oxygen ;
+    owl:annotatedTarget iaq:co2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "airQ performance index dominated by CO2 and thermal comfort."@en ;
+    iaq:pearsonApartment "-0.639"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.69"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:performance ;
+    owl:annotatedTarget iaq:co2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.40 (lab), r=0.87 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.873"^^xsd:float ;
+    iaq:pearsonLaboratory "0.403"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt1 ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "-0.283"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.704"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:pm2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Typical particle size is computed from the size-resolved count channels."@en ;
+    iaq:pearsonApartment "-0.115"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.399"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:TypPS ;
+    owl:annotatedTarget iaq:cnt1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Co-emitted by combustion and human activity. [data: r_lab=-0.32, r_apt=0.02]"@en ;
+    iaq:pearsonApartment "0.019"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.32"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:co ;
+    owl:annotatedTarget iaq:co2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.55 (lab), r=0.92 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.918"^^xsd:float ;
+    iaq:pearsonLaboratory "0.548"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "Dew point is computed from temperature and relative humidity (psychrometric)."@en ;
+    iaq:pearsonApartment "0.331"^^xsd:float ;
+    iaq:pearsonLaboratory "0.627"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:dewpt ;
+    owl:annotatedTarget iaq:temperature .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ performance index dominated by CO2 and thermal comfort."@en ;
+    iaq:pearsonApartment "-0.64"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.255"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:performance ;
+    owl:annotatedTarget iaq:tvoc .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.86 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.951"^^xsd:float ;
+    iaq:pearsonLaboratory "0.862"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm10 ;
+    owl:annotatedTarget iaq:cnt2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "-0.617"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.671"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:tvoc .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Typical particle size is computed from the size-resolved count channels."@en ;
+    iaq:pearsonApartment "-0.111"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.312"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:TypPS ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Atmospheric pressure / thermal inversion traps particulates near the surface (v2)."@en ;
+    iaq:pearsonApartment "-0.103"^^xsd:float ;
+    iaq:pearsonLaboratory "0.083"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:pressure ;
+    owl:annotatedTarget iaq:pm2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Combustion co-emission; observed in Xia (2024). [data: r_lab=0.09, r_apt=0.38]"@en ;
+    iaq:pearsonApartment "0.378"^^xsd:float ;
+    iaq:pearsonLaboratory "0.09"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:so2 ;
+    owl:annotatedTarget iaq:co .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.92 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.953"^^xsd:float ;
+    iaq:pearsonLaboratory "0.919"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:cnt1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "Dew point is computed from temperature and relative humidity (psychrometric)."@en ;
+    iaq:pearsonApartment "0.625"^^xsd:float ;
+    iaq:pearsonLaboratory "0.924"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:dewpt ;
+    owl:annotatedTarget iaq:humidity .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Co-emitted by occupants (bio-effluents); also in Xia (2024). [data: r_lab=-0.19, r_apt=0.43]"@en ;
+    iaq:pearsonApartment "0.425"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.186"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:co2 ;
+    owl:annotatedTarget iaq:tvoc .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=-0.47 (lab), r=-0.31 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "-0.311"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.47"^^xsd:float ;
+    owl:annotatedProperty iaq:inverselyCorrelatesWith ;
+    owl:annotatedSource iaq:humidity_abs ;
+    owl:annotatedTarget iaq:health .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=1.00 (lab), r=1.00 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.999"^^xsd:float ;
+    iaq:pearsonLaboratory "0.999"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:temperature ;
+    owl:annotatedTarget iaq:temperature_o2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=-0.46 (lab), r=-0.32 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "-0.322"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.463"^^xsd:float ;
+    owl:annotatedProperty iaq:inverselyCorrelatesWith ;
+    owl:annotatedSource iaq:dewpt ;
+    owl:annotatedTarget iaq:health .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Temperature affects indoor CO2 accumulation / ventilation behaviour."@en ;
+    iaq:pearsonApartment "-0.098"^^xsd:float ;
+    iaq:pearsonLaboratory "0.094"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:temperature ;
+    owl:annotatedTarget iaq:co2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Typical particle size is computed from the size-resolved count channels."@en ;
+    iaq:pearsonApartment "-0.175"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.713"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:TypPS ;
+    owl:annotatedTarget iaq:cnt0_3 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.98 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.994"^^xsd:float ;
+    iaq:pearsonLaboratory "0.978"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:pm10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "At constant moisture, relative humidity varies inversely with temperature."@en ;
+    iaq:pearsonApartment "-0.522"^^xsd:float ;
+    iaq:pearsonLaboratory "0.289"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:temperature ;
+    owl:annotatedTarget iaq:humidity .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "Mass of ≤2.5µm particles is contained in the ≤10µm fraction."@en ;
+    iaq:pearsonApartment "0.999"^^xsd:float ;
+    iaq:pearsonLaboratory "0.997"^^xsd:float ;
+    owl:annotatedProperty iaq:includedIn ;
+    owl:annotatedSource iaq:pm2_5 ;
+    owl:annotatedTarget iaq:pm10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.96 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.989"^^xsd:float ;
+    iaq:pearsonLaboratory "0.957"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm2_5 ;
+    owl:annotatedTarget iaq:cnt0_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Higher temperature increases VOC evaporation/off-gassing."@en ;
+    iaq:pearsonApartment "0.044"^^xsd:float ;
+    iaq:pearsonLaboratory "0.608"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:temperature ;
+    owl:annotatedTarget iaq:tvoc .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Absolute humidity is computed from temperature and relative humidity."@en ;
+    iaq:pearsonApartment "0.298"^^xsd:float ;
+    iaq:pearsonLaboratory "0.614"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:humidity_abs ;
+    owl:annotatedTarget iaq:temperature .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "cnt0_5 (larger threshold) counts a subset of cnt0_3 (cumulative count channels)."@en ;
+    iaq:pearsonApartment "0.987"^^xsd:float ;
+    iaq:pearsonLaboratory "1.0"^^xsd:float ;
+    owl:annotatedProperty iaq:includedIn ;
+    owl:annotatedSource iaq:cnt0_5 ;
+    owl:annotatedTarget iaq:cnt0_3 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.63 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.953"^^xsd:float ;
+    iaq:pearsonLaboratory "0.632"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt1 ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "NO2/O3 photochemical titration cycle. [data: r_lab=0.46, r_apt=0.30]"@en ;
+    iaq:pearsonApartment "0.302"^^xsd:float ;
+    iaq:pearsonLaboratory "0.46"^^xsd:float ;
+    owl:annotatedProperty iaq:inverselyCorrelatesWith ;
+    owl:annotatedSource iaq:no2 ;
+    owl:annotatedTarget iaq:o3 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.95 (lab), r=0.98 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.981"^^xsd:float ;
+    iaq:pearsonLaboratory "0.949"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm10 ;
+    owl:annotatedTarget iaq:cnt0_3 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.64 (lab), r=0.33 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.327"^^xsd:float ;
+    iaq:pearsonLaboratory "0.635"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:temperature_o2 ;
+    owl:annotatedTarget iaq:dewpt .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.60 (lab), r=0.67 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.672"^^xsd:float ;
+    iaq:pearsonLaboratory "0.602"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:no2 ;
+    owl:annotatedTarget iaq:humidity .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.88 (lab), r=0.94 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.939"^^xsd:float ;
+    iaq:pearsonLaboratory "0.88"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt0_3 ;
+    owl:annotatedTarget iaq:cnt1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Time derivative of absolute humidity."@en ;
+    iaq:pearsonApartment "0.023"^^xsd:float ;
+    iaq:pearsonLaboratory "0.008"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:dHdt ;
+    owl:annotatedTarget iaq:humidity_abs .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "cnt1 (larger threshold) counts a subset of cnt0_5 (cumulative count channels)."@en ;
+    iaq:pearsonApartment "0.975"^^xsd:float ;
+    iaq:pearsonLaboratory "0.883"^^xsd:float ;
+    owl:annotatedProperty iaq:includedIn ;
+    owl:annotatedSource iaq:cnt1 ;
+    owl:annotatedTarget iaq:cnt0_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.98 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.99"^^xsd:float ;
+    iaq:pearsonLaboratory "0.977"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:cnt0_3 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.54 (lab), r=0.90 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.899"^^xsd:float ;
+    iaq:pearsonLaboratory "0.543"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt2_5 ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Atmospheric pressure / thermal inversion traps particulates near the surface (v2)."@en ;
+    iaq:pearsonApartment "-0.106"^^xsd:float ;
+    iaq:pearsonLaboratory "0.089"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:pressure ;
+    owl:annotatedTarget iaq:pm10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.55 (lab), r=0.93 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.934"^^xsd:float ;
+    iaq:pearsonLaboratory "0.548"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt0_5 ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.72 (lab), r=0.92 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.916"^^xsd:float ;
+    iaq:pearsonLaboratory "0.718"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt0_3 ;
+    owl:annotatedTarget iaq:cnt2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Atmospheric pressure / thermal inversion traps particulates near the surface (v2)."@en ;
+    iaq:pearsonApartment "-0.095"^^xsd:float ;
+    iaq:pearsonLaboratory "0.097"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:pressure ;
+    owl:annotatedTarget iaq:pm1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "-0.04"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.323"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:no2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Typical particle size is computed from the size-resolved count channels."@en ;
+    iaq:pearsonApartment "-0.107"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.208"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:TypPS ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.34 (lab), r=0.87 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.873"^^xsd:float ;
+    iaq:pearsonLaboratory "0.341"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.50 (lab), r=0.40 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.403"^^xsd:float ;
+    iaq:pearsonLaboratory "0.497"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:dCO2dt ;
+    owl:annotatedTarget iaq:dHdt .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Electrochemical O2 reading is temperature-dependent; cell temperature recorded for compensation."@en ;
+    iaq:pearsonApartment "-0.732"^^xsd:float ;
+    iaq:pearsonLaboratory "0.037"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:temperature_o2 ;
+    owl:annotatedTarget iaq:oxygen .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Documented anomaly (2023-07-09): humidity spike biased fine-dust readings (hygroscopic growth)."@en ;
+    iaq:pearsonApartment "0.163"^^xsd:float ;
+    iaq:pearsonLaboratory "0.374"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:humidity ;
+    owl:annotatedTarget iaq:pm1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.33 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.879"^^xsd:float ;
+    iaq:pearsonLaboratory "0.329"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:so2 ;
+    owl:annotatedTarget iaq:temperature_o2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "cnt5 (larger threshold) counts a subset of cnt2_5 (cumulative count channels)."@en ;
+    iaq:pearsonApartment "0.974"^^xsd:float ;
+    iaq:pearsonLaboratory "0.786"^^xsd:float ;
+    owl:annotatedProperty iaq:includedIn ;
+    owl:annotatedSource iaq:cnt5 ;
+    owl:annotatedTarget iaq:cnt2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Typical particle size tracks the fine-particle mass (v2). [data: r_lab=-0.52, r_apt=-0.19]"@en ;
+    iaq:pearsonApartment "-0.194"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.519"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:TypPS ;
+    owl:annotatedTarget iaq:pm2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.99 (lab), r=1.00 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.996"^^xsd:float ;
+    iaq:pearsonLaboratory "0.993"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:humidity_abs ;
+    owl:annotatedTarget iaq:dewpt .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.33 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.883"^^xsd:float ;
+    iaq:pearsonLaboratory "0.33"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:so2 ;
+    owl:annotatedTarget iaq:temperature .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Typical particle size is computed from the size-resolved count channels."@en ;
+    iaq:pearsonApartment "-0.155"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.709"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:TypPS ;
+    owl:annotatedTarget iaq:cnt0_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.34 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.88"^^xsd:float ;
+    iaq:pearsonLaboratory "0.344"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt0_5 ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.45 (lab), r=0.32 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.316"^^xsd:float ;
+    iaq:pearsonLaboratory "0.454"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:no2 ;
+    owl:annotatedTarget iaq:humidity_abs .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.98 (lab), r=0.97 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.968"^^xsd:float ;
+    iaq:pearsonLaboratory "0.976"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm10 ;
+    owl:annotatedTarget iaq:cnt1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.75 (lab), r=0.93 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.928"^^xsd:float ;
+    iaq:pearsonLaboratory "0.75"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:cnt2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Documented anomaly (2023-07-09): humidity spike biased fine-dust readings (hygroscopic growth)."@en ;
+    iaq:pearsonApartment "0.164"^^xsd:float ;
+    iaq:pearsonLaboratory "0.367"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:humidity ;
+    owl:annotatedTarget iaq:pm2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.37 (lab), r=0.88 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.884"^^xsd:float ;
+    iaq:pearsonLaboratory "0.367"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm2_5 ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "cnt2_5 (larger threshold) counts a subset of cnt1 (cumulative count channels)."@en ;
+    iaq:pearsonApartment "0.99"^^xsd:float ;
+    iaq:pearsonLaboratory "0.908"^^xsd:float ;
+    owl:annotatedProperty iaq:includedIn ;
+    owl:annotatedSource iaq:cnt2_5 ;
+    owl:annotatedTarget iaq:cnt1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.95 (lab), r=0.98 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.983"^^xsd:float ;
+    iaq:pearsonLaboratory "0.955"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm2_5 ;
+    owl:annotatedTarget iaq:cnt0_3 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.98 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.989"^^xsd:float ;
+    iaq:pearsonLaboratory "0.979"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:cnt0_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "Mass of ≤1µm particles is contained in the ≤2.5µm fraction."@en ;
+    iaq:pearsonApartment "0.996"^^xsd:float ;
+    iaq:pearsonLaboratory "0.986"^^xsd:float ;
+    owl:annotatedProperty iaq:includedIn ;
+    owl:annotatedSource iaq:pm1 ;
+    owl:annotatedTarget iaq:pm2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ performance index dominated by CO2 and thermal comfort."@en ;
+    iaq:pearsonApartment "-0.011"^^xsd:float ;
+    iaq:pearsonLaboratory "0.236"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:performance ;
+    owl:annotatedTarget iaq:humidity .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "Absolute humidity is computed from temperature and relative humidity."@en ;
+    iaq:pearsonApartment "0.654"^^xsd:float ;
+    iaq:pearsonLaboratory "0.931"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:humidity_abs ;
+    owl:annotatedTarget iaq:humidity .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.95 (lab), r=0.99 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.986"^^xsd:float ;
+    iaq:pearsonLaboratory "0.952"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm10 ;
+    owl:annotatedTarget iaq:cnt0_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ performance index dominated by CO2 and thermal comfort."@en ;
+    iaq:pearsonApartment "-0.325"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.274"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:performance ;
+    owl:annotatedTarget iaq:temperature .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "-0.183"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.116"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:so2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "0.348"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.384"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:o3 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Time derivative of CO2."@en ;
+    iaq:pearsonApartment "0.105"^^xsd:float ;
+    iaq:pearsonLaboratory "0.041"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:dCO2dt ;
+    owl:annotatedTarget iaq:co2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "-0.609"^^xsd:float ;
+    iaq:pearsonLaboratory "0.158"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:co2 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "-0.284"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.699"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:pm10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain+data" ;
+    iaq:justification "cnt10 (larger threshold) counts a subset of cnt5 (cumulative count channels)."@en ;
+    iaq:pearsonApartment "0.956"^^xsd:float ;
+    iaq:pearsonLaboratory "0.755"^^xsd:float ;
+    owl:annotatedProperty iaq:includedIn ;
+    owl:annotatedSource iaq:cnt10 ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Typical particle size is computed from the size-resolved count channels."@en ;
+    iaq:pearsonApartment "-0.089"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.287"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:TypPS ;
+    owl:annotatedTarget iaq:cnt2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.64 (lab), r=0.94 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.943"^^xsd:float ;
+    iaq:pearsonLaboratory "0.64"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm10 ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.97 (lab), r=0.97 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.97"^^xsd:float ;
+    iaq:pearsonLaboratory "0.969"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm2_5 ;
+    owl:annotatedTarget iaq:cnt1 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.34 (lab), r=0.87 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.87"^^xsd:float ;
+    iaq:pearsonLaboratory "0.343"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt0_3 ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.72 (lab), r=0.96 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.956"^^xsd:float ;
+    iaq:pearsonLaboratory "0.722"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt0_5 ;
+    owl:annotatedTarget iaq:cnt2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.42 (lab), r=0.89 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.893"^^xsd:float ;
+    iaq:pearsonLaboratory "0.417"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm10 ;
+    owl:annotatedTarget iaq:cnt10 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "airQ health index combines pollutant readings."@en ;
+    iaq:pearsonApartment "-0.15"^^xsd:float ;
+    iaq:pearsonLaboratory "-0.189"^^xsd:float ;
+    owl:annotatedProperty iaq:derivedFrom ;
+    owl:annotatedSource iaq:health ;
+    owl:annotatedTarget iaq:co .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.59 (lab), r=0.94 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.938"^^xsd:float ;
+    iaq:pearsonLaboratory "0.586"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm2_5 ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.55 (lab), r=0.91 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.909"^^xsd:float ;
+    iaq:pearsonLaboratory "0.545"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:cnt0_3 ;
+    owl:annotatedTarget iaq:cnt5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "data" ;
+    iaq:justification "Empirical: r=0.83 (lab), r=0.95 (apt); |r|≥0.3 both, consistent sign."@en ;
+    iaq:pearsonApartment "0.951"^^xsd:float ;
+    iaq:pearsonLaboratory "0.829"^^xsd:float ;
+    owl:annotatedProperty iaq:correlatesWith ;
+    owl:annotatedSource iaq:pm2_5 ;
+    owl:annotatedTarget iaq:cnt2_5 .
+
+[] a owl:Axiom ;
+    iaq:evidenceSource "domain" ;
+    iaq:justification "Documented anomaly (2023-07-09): humidity spike biased fine-dust readings (hygroscopic growth)."@en ;
+    iaq:pearsonApartment "0.169"^^xsd:float ;
+    iaq:pearsonLaboratory "0.357"^^xsd:float ;
+    owl:annotatedProperty iaq:influences ;
+    owl:annotatedSource iaq:humidity ;
+    owl:annotatedTarget iaq:pm10 .
+

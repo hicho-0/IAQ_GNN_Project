@@ -1,0 +1,281 @@
+{
+  "pm1": {
+    "label": "PM1 mass concentration",
+    "cls": "ParticleMassConcentration",
+    "unit": "µg/m³",
+    "qudt": "MicroGM-PER-M3",
+    "desc": "Concentration of particulate matter ≤ 1.0 µm in diameter.",
+    "eea": null,
+    "chebi": null
+  },
+  "pm2_5": {
+    "label": "PM2.5 mass concentration",
+    "cls": "ParticleMassConcentration",
+    "unit": "µg/m³",
+    "qudt": "MicroGM-PER-M3",
+    "desc": "Concentration of particulate matter ≤ 2.5 µm in diameter.",
+    "eea": 6001,
+    "chebi": null
+  },
+  "pm10": {
+    "label": "PM10 mass concentration",
+    "cls": "ParticleMassConcentration",
+    "unit": "µg/m³",
+    "qudt": "MicroGM-PER-M3",
+    "desc": "Concentration of particulate matter ≤ 10 µm in diameter.",
+    "eea": 5,
+    "chebi": null
+  },
+  "cnt0_3": {
+    "label": "Particle count > 0.3 µm",
+    "cls": "ParticleCount",
+    "unit": "count",
+    "qudt": null,
+    "desc": "Count of particles larger than 0.3 µm.",
+    "eea": null,
+    "chebi": null
+  },
+  "cnt0_5": {
+    "label": "Particle count > 0.5 µm",
+    "cls": "ParticleCount",
+    "unit": "count",
+    "qudt": null,
+    "desc": "Count of particles larger than 0.5 µm.",
+    "eea": null,
+    "chebi": null
+  },
+  "cnt1": {
+    "label": "Particle count > 1 µm",
+    "cls": "ParticleCount",
+    "unit": "count",
+    "qudt": null,
+    "desc": "Count of particles larger than 1 µm.",
+    "eea": null,
+    "chebi": null
+  },
+  "cnt2_5": {
+    "label": "Particle count > 2.5 µm",
+    "cls": "ParticleCount",
+    "unit": "count",
+    "qudt": null,
+    "desc": "Count of particles larger than 2.5 µm.",
+    "eea": null,
+    "chebi": null
+  },
+  "cnt5": {
+    "label": "Particle count > 5 µm",
+    "cls": "ParticleCount",
+    "unit": "count",
+    "qudt": null,
+    "desc": "Count of particles larger than 5 µm.",
+    "eea": null,
+    "chebi": null
+  },
+  "cnt10": {
+    "label": "Particle count > 10 µm",
+    "cls": "ParticleCount",
+    "unit": "count",
+    "qudt": null,
+    "desc": "Count of particles larger than 10 µm.",
+    "eea": null,
+    "chebi": null
+  },
+  "TypPS": {
+    "label": "Typical particle size",
+    "cls": "ParticleSize",
+    "unit": "µm",
+    "qudt": "MicroM",
+    "desc": "Average particle size measured by the optical particle counter.",
+    "eea": null,
+    "chebi": null
+  },
+  "oxygen": {
+    "label": "Oxygen concentration",
+    "cls": "GasConcentration",
+    "unit": "vol %",
+    "qudt": "PERCENT",
+    "desc": "Concentration of oxygen in volume percent.",
+    "eea": null,
+    "chebi": 15379
+  },
+  "co": {
+    "label": "Carbon monoxide (CO)",
+    "cls": "GasConcentration",
+    "unit": "ppm",
+    "qudt": "PPM",
+    "desc": "Concentration of carbon monoxide.",
+    "eea": 10,
+    "chebi": 17245
+  },
+  "co2": {
+    "label": "Carbon dioxide (CO2)",
+    "cls": "GasConcentration",
+    "unit": "ppm",
+    "qudt": "PPM",
+    "desc": "Concentration of carbon dioxide.",
+    "eea": null,
+    "chebi": 16526
+  },
+  "so2": {
+    "label": "Sulphur dioxide (SO2)",
+    "cls": "GasConcentration",
+    "unit": "µg/m³",
+    "qudt": "MicroGM-PER-M3",
+    "desc": "Concentration of sulphur dioxide.",
+    "eea": 1,
+    "chebi": 18422
+  },
+  "no2": {
+    "label": "Nitrogen dioxide (NO2)",
+    "cls": "GasConcentration",
+    "unit": "µg/m³",
+    "qudt": "MicroGM-PER-M3",
+    "desc": "Concentration of nitrogen dioxide.",
+    "eea": 8,
+    "chebi": 33101
+  },
+  "o3": {
+    "label": "Ozone (O3)",
+    "cls": "GasConcentration",
+    "unit": "µg/m³",
+    "qudt": "MicroGM-PER-M3",
+    "desc": "Concentration of ozone.",
+    "eea": 7,
+    "chebi": 25812
+  },
+  "tvoc": {
+    "label": "Total volatile organic compounds",
+    "cls": "GasConcentration",
+    "unit": "ppb",
+    "qudt": "PPB",
+    "desc": "Total volatile organic compounds concentration.",
+    "eea": null,
+    "chebi": null
+  },
+  "temperature": {
+    "label": "Air temperature",
+    "cls": "ClimateProperty",
+    "unit": "°C",
+    "qudt": "DEG_C",
+    "desc": "Air temperature.",
+    "eea": null,
+    "chebi": null
+  },
+  "temperature_o2": {
+    "label": "O2-cell temperature",
+    "cls": "ClimateProperty",
+    "unit": "°C",
+    "qudt": "DEG_C",
+    "desc": "Temperature recorded at the electrochemical O2 cell (used for compensation).",
+    "eea": null,
+    "chebi": null
+  },
+  "humidity": {
+    "label": "Relative humidity",
+    "cls": "ClimateProperty",
+    "unit": "%",
+    "qudt": "PERCENT",
+    "desc": "Relative humidity.",
+    "eea": null,
+    "chebi": null
+  },
+  "humidity_abs": {
+    "label": "Absolute humidity",
+    "cls": "ClimateProperty",
+    "unit": "g/m³",
+    "qudt": "GM-PER-M3",
+    "desc": "Absolute humidity.",
+    "eea": null,
+    "chebi": null
+  },
+  "dewpt": {
+    "label": "Dew point",
+    "cls": "ClimateProperty",
+    "unit": "°C",
+    "qudt": "DEG_C",
+    "desc": "Dew point temperature.",
+    "eea": null,
+    "chebi": null
+  },
+  "pressure": {
+    "label": "Atmospheric pressure",
+    "cls": "ClimateProperty",
+    "unit": "hPa",
+    "qudt": "HectoPA",
+    "desc": "Atmospheric pressure.",
+    "eea": null,
+    "chebi": null
+  },
+  "sound": {
+    "label": "Noise level",
+    "cls": "AcousticProperty",
+    "unit": "dB(A)",
+    "qudt": null,
+    "desc": "Noise level.",
+    "eea": null,
+    "chebi": null
+  },
+  "sound_max": {
+    "label": "Maximum noise level",
+    "cls": "AcousticProperty",
+    "unit": "dB(A)",
+    "qudt": null,
+    "desc": "Maximum noise level over the measurement cycle.",
+    "eea": null,
+    "chebi": null
+  },
+  "health": {
+    "label": "Health index",
+    "cls": "DerivedIndex",
+    "unit": "index 0–1000",
+    "qudt": null,
+    "desc": "Device-computed health index (0–1000; -200 = gas alarm, -800 = fire alarm).",
+    "eea": null,
+    "chebi": null
+  },
+  "performance": {
+    "label": "Performance index",
+    "cls": "DerivedIndex",
+    "unit": "index 0–1000",
+    "qudt": null,
+    "desc": "Device-computed performance (productivity) index.",
+    "eea": null,
+    "chebi": null
+  },
+  "dCO2dt": {
+    "label": "CO2 rate of change",
+    "cls": "RateOfChange",
+    "unit": "ppm/s",
+    "qudt": null,
+    "desc": "Rate of change of the CO2 concentration.",
+    "eea": null,
+    "chebi": null
+  },
+  "dHdt": {
+    "label": "Absolute-humidity rate of change",
+    "cls": "RateOfChange",
+    "unit": "g/m³/s",
+    "qudt": null,
+    "desc": "Rate of change of the absolute humidity.",
+    "eea": null,
+    "chebi": null
+  },
+  "timestamp": {
+    "label": "Timestamp",
+    "cls": "MeasurementMetadata",
+    "unit": "datetime",
+    "qudt": null,
+    "desc": "Timestamp of the measurement.",
+    "eea": null,
+    "chebi": null
+  },
+  "measuretime": {
+    "label": "Measurement-cycle duration",
+    "cls": "MeasurementMetadata",
+    "unit": "ms",
+    "qudt": "MilliSEC",
+    "desc": "Duration of the previous measurement cycle.",
+    "eea": null,
+    "chebi": null
+  }
+}

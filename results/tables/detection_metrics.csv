@@ -1,0 +1,4 @@
+model,AQI accuracy,AQI macro-F1,AQI ±1 class,Good/Poor accuracy,Good/Poor F1
+GCN,0.991,0.206,0.998,0.979,0.654
+GIN,0.99,0.203,0.997,0.982,0.75
+SAT-Graph,0.991,0.166,0.998,0.975,0.538

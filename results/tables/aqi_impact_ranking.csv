@@ -1,0 +1,16 @@
+,corr_avec_AQI
+so2,0.806
+co,0.359
+temperature,0.316
+tvoc,0.242
+sound,0.18
+pressure,0.154
+o3,0.113
+no2,-0.091
+pm1,0.08
+dewpt,0.077
+pm2_5,0.06
+pm10,0.059
+humidity,-0.057
+oxygen,-0.05
+co2,-0.049

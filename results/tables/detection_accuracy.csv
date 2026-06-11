@@ -1,0 +1,4 @@
+model,AQI accuracy
+GCN,0.8286
+GIN,0.5486
+SAT-Graph,0.5458

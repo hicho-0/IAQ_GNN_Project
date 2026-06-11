@@ -1,0 +1,4 @@
+Satisfactory: 1347 (10.8%)
+Moderate: 8805 (70.4%)
+Poor: 1258 (10.1%)
+Very Poor: 1101 (8.8%)

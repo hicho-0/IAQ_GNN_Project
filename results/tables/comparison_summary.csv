@@ -1,0 +1,4 @@
+model,R² (avg),MAE (avg),RMSE (avg),rank
+GCN,0.736,1.308,3.256,1
+GIN,0.725,1.403,3.322,2
+SAT-Graph,0.704,1.522,3.442,3

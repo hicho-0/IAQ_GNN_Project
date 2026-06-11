@@ -1,0 +1,25 @@
+{
+  "laboratory": {
+    "rows_raw": 51186,
+    "rows_clean": 51186,
+    "period": [
+      "2023-03-22 17:42:49",
+      "2023-06-06 17:00:10"
+    ],
+    "alarm_rows": 0
+  },
+  "apartment": {
+    "rows_raw": 12446,
+    "rows_clean": 11730,
+    "period": [
+      "2023-06-24 01:59:10",
+      "2023-07-11 10:49:42"
+    ],
+    "alarm_rows": 17
+  },
+  "parameters": {
+    "DROP_PM_ERROR_DAY": true,
+    "DROP_OUTAGE_DAY": false,
+    "INTERPOLATION_LIMIT": 7
+  }
+}

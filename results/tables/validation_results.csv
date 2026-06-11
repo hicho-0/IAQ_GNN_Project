@@ -1,0 +1,9 @@
+model,category,R² (avg),MAE (avg),RMSE (avg)
+GCN,"GNN (full, ontology graph)",0.736,1.308,3.256
+GIN,"GNN (full, ontology graph)",0.725,1.403,3.321
+SAT-Graph,"GNN (full, ontology graph)",0.704,1.522,3.442
+Linear Regression,classical ML,0.6980000138282776,1.4270000457763672,3.4790000915527344
+Random Forest,classical ML,-0.05,1.374,6.481
+GCN ablation: real edges,ablation,0.633,1.908,3.83
+GCN ablation: shuffled edges,ablation,0.037,3.083,6.201
+GCN ablation: no edges (≈MLP),ablation,0.729,1.066,3.29

@@ -1,0 +1,75 @@
+<svg width="100%" viewBox="0 0 680 868" xmlns="http://www.w3.org/2000/svg" font-family="-apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+  <defs>
+    <marker id="arr" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse">
+      <path d="M2 1L8 5L2 9" fill="none" stroke="#73726C" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+    </marker>
+  </defs>
+  <rect x="1" y="1" width="678" height="866" rx="16" fill="#FFFFFF" stroke="#E5E3DB" stroke-width="1.5"/>
+  <text x="340" y="36" text-anchor="middle" font-size="17" font-weight="600" fill="#2C2C2A">Architecture finale — détection de la qualité de l'air intérieur</text>
+  <text x="340" y="57" text-anchor="middle" font-size="11.5" fill="#5F5E5A">ontologie + GNN, structure héritée de Xia (2024) : prédiction → règles AQI → classification</text>
+
+  <!-- 1 -->
+  <rect x="110" y="78" width="460" height="58" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+  <circle cx="138" cy="107" r="13" fill="#185FA5"/><text x="138" y="107" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">1</text>
+  <text x="162" y="101" font-size="13.5" font-weight="600" fill="#0C447C">Données capteur airQ</text>
+  <text x="162" y="121" font-size="11" fill="#5F5E5A">31 variables · laboratoire + appartement (63 632 lignes)</text>
+  <text x="556" y="101" text-anchor="end" font-size="10.5" font-weight="600" fill="#185FA5">NB 01</text>
+  <line x1="340" y1="140" x2="340" y2="170" stroke="#73726C" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 2 -->
+  <rect x="110" y="176" width="460" height="58" rx="10" fill="#E6F1FB" stroke="#185FA5"/>
+  <circle cx="138" cy="205" r="13" fill="#185FA5"/><text x="138" y="205" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">2</text>
+  <text x="162" y="199" font-size="13.5" font-weight="600" fill="#0C447C">Prétraitement</text>
+  <text x="162" y="219" font-size="11" fill="#5F5E5A">nettoyage · anomalies documentées · scaling ajusté sur train</text>
+  <text x="556" y="199" text-anchor="end" font-size="10.5" font-weight="600" fill="#185FA5">NB 01</text>
+  <line x1="340" y1="238" x2="340" y2="268" stroke="#73726C" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 3 -->
+  <rect x="110" y="274" width="460" height="58" rx="10" fill="#EEEDFE" stroke="#534AB7"/>
+  <circle cx="138" cy="303" r="13" fill="#534AB7"/><text x="138" y="303" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">3</text>
+  <text x="162" y="297" font-size="13.5" font-weight="600" fill="#3C3489">Ontologie IAQ-Onto (v1.1)</text>
+  <text x="162" y="317" font-size="11" fill="#5F5E5A">31 propriétés · relations justifiées · seuils + hazard_signal</text>
+  <text x="556" y="297" text-anchor="end" font-size="10.5" font-weight="600" fill="#534AB7">NB 02</text>
+  <line x1="340" y1="336" x2="340" y2="366" stroke="#73726C" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 4 -->
+  <rect x="110" y="372" width="460" height="58" rx="10" fill="#EEEDFE" stroke="#534AB7"/>
+  <circle cx="138" cy="401" r="13" fill="#534AB7"/><text x="138" y="401" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">4</text>
+  <text x="162" y="395" font-size="13.5" font-weight="600" fill="#3C3489">Graphe de connaissances → PyG</text>
+  <text x="162" y="415" font-size="11" fill="#5F5E5A">nœuds = propriétés, arêtes = relations, 1 graphe / instant</text>
+  <text x="556" y="395" text-anchor="end" font-size="10.5" font-weight="600" fill="#534AB7">NB 03</text>
+  <line x1="340" y1="434" x2="340" y2="464" stroke="#73726C" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 5 -->
+  <rect x="110" y="470" width="460" height="58" rx="10" fill="#E1F5EE" stroke="#0F6E56"/>
+  <circle cx="138" cy="499" r="13" fill="#0F6E56"/><text x="138" y="499" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">5</text>
+  <text x="162" y="493" font-size="13.5" font-weight="600" fill="#085041">Modèles GNN (embeddings)</text>
+  <text x="162" y="513" font-size="11" fill="#5F5E5A">GCN · GIN · SAT-Graph → y-graph (1 valeur prédite / nœud)</text>
+  <text x="556" y="493" text-anchor="end" font-size="10.5" font-weight="600" fill="#0F6E56">NB 04</text>
+  <line x1="340" y1="532" x2="340" y2="562" stroke="#73726C" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 6 -->
+  <rect x="110" y="568" width="460" height="58" rx="10" fill="#EAF3DE" stroke="#3B6D11"/>
+  <circle cx="138" cy="597" r="13" fill="#3B6D11"/><text x="138" y="597" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">6</text>
+  <text x="162" y="591" font-size="13.5" font-weight="600" fill="#27500A">Prédiction + évaluation</text>
+  <text x="162" y="611" font-size="11" fill="#5F5E5A">ŷ : PM2.5, PM10 (µg/m³, +30 min) · R², MAE, RMSE vs y_test</text>
+  <text x="556" y="591" text-anchor="end" font-size="10.5" font-weight="600" fill="#3B6D11">NB 04</text>
+  <line x1="340" y1="626" x2="340" y2="656" stroke="#73726C" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 7 -->
+  <rect x="110" y="662" width="460" height="58" rx="10" fill="#FAEEDA" stroke="#854F0B"/>
+  <circle cx="138" cy="691" r="13" fill="#854F0B"/><text x="138" y="691" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">7</text>
+  <text x="162" y="685" font-size="13.5" font-weight="600" fill="#633806">Couche de détection (règles ontologiques)</text>
+  <text x="162" y="705" font-size="11" fill="#5F5E5A">états des variables → Algo 1 : Good/Poor · Algo 2 : AQI 6 classes</text>
+  <text x="556" y="685" text-anchor="end" font-size="10.5" font-weight="600" fill="#854F0B">NB 05</text>
+  <line x1="340" y1="720" x2="340" y2="750" stroke="#73726C" stroke-width="1.5" marker-end="url(#arr)"/>
+
+  <!-- 8 -->
+  <rect x="110" y="756" width="460" height="58" rx="10" fill="#FDEBE8" stroke="#B3402F"/>
+  <circle cx="138" cy="785" r="13" fill="#B3402F"/><text x="138" y="785" text-anchor="middle" dominant-baseline="central" font-size="12" font-weight="600" fill="#fff">8</text>
+  <text x="162" y="779" font-size="13.5" font-weight="600" fill="#7E2A1E">Sortie : qualité de l'air détectée</text>
+  <text x="162" y="799" font-size="11" fill="#5F5E5A">classe finale · accuracy, F1, matrice de confusion vs y_test</text>
+  <text x="556" y="779" text-anchor="end" font-size="10.5" font-weight="600" fill="#B3402F">NB 05</text>
+
+  <text x="340" y="846" text-anchor="middle" font-size="10" fill="#8A8984">Xia (2024) : série temporelle → LSTM/GRU → RMSE → AQI → précision  |  Ici : ontologie → graphe → GNN → R²/MAE/RMSE → règles AQI → précision</text>
+</svg>
